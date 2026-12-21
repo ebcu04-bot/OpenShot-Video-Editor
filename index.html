@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 8 · OpenShot Video Editor · Keyword Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2a33; --muted:#5b6b75; --chrome:#d9dee2; --chrome2:#eef1f3; --teal:#0f766e; --teal2:#14b8a6;
+  --mustard:#e0a100; --coral:#e2574c; --paper:#ffffff;
+  --check-a:#e7eaed; --check-b:#f7f8f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);
+  background-color:var(--check-b);
+  background-image:linear-gradient(45deg,var(--check-a) 25%,transparent 25%),linear-gradient(-45deg,var(--check-a) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--check-a) 75%),linear-gradient(-45deg,transparent 75%,var(--check-a) 75%);
+  background-size:28px 28px;background-position:0 0,0 14px,14px -14px,-14px 0;
+  display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:18px 14px 28px;
+}
+.window{width:min(860px,100%);background:var(--chrome2);border:1px solid #b8c0c6;border-radius:10px;box-shadow:0 10px 30px rgba(29,42,51,.12);overflow:hidden}
+.titlebar{display:flex;align-items:center;gap:10px;background:#2f3d47;color:#fff;padding:9px 14px;font-size:14px;letter-spacing:.2px}
+.titlebar .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);margin-left:auto}
+.titlebar b{font-weight:800}
+.menubar{display:flex;gap:16px;flex-wrap:wrap;padding:6px 14px;background:var(--chrome);font-size:13px;color:var(--muted);border-bottom:1px solid #c4cbd0}
+.body{display:grid;grid-template-columns:64px 1fr;min-height:430px}
+.toolbox{background:var(--chrome);border-right:1px solid #c4cbd0;padding:10px 8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.tool{width:22px;height:22px;border-radius:4px;background:#fff;border:1px solid #b8c0c6;position:relative}
+.tool::after{content:"";position:absolute;right:1px;bottom:1px;border:3px solid transparent;border-right-color:#333;border-bottom-color:#333}
+.stagewrap{display:grid;grid-template-rows:22px 1fr;grid-template-columns:22px 1fr}
+.ruler{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);background:repeating-linear-gradient(90deg,#9aa5ad 0 1px,transparent 1px 10px),#f4f6f7;background-size:100% 6px;background-repeat:repeat-x;background-position:bottom;border-bottom:1px solid #c4cbd0;display:flex;gap:0;overflow:hidden}
+.ruler span{min-width:50px;padding-left:2px}
+.ruler.v{background:repeating-linear-gradient(180deg,#9aa5ad 0 1px,transparent 1px 10px),#f4f6f7;background-size:6px 100%;background-repeat:repeat-y;background-position:right;border-right:1px solid #c4cbd0;border-bottom:0}
+.corner{background:#e3e7ea;border-right:1px solid #c4cbd0;border-bottom:1px solid #c4cbd0}
+.stage{padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background-color:var(--check-b);background-image:linear-gradient(45deg,var(--check-a) 25%,transparent 25%),linear-gradient(-45deg,var(--check-a) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--check-a) 75%),linear-gradient(-45deg,transparent 75%,var(--check-a) 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.card{width:min(560px,100%);aspect-ratio:16/10;perspective:1200px;cursor:pointer;border:0;padding:0;background:transparent;font:inherit;color:inherit;border-radius:12px}
+.card:focus-visible{outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:0 6px 18px rgba(29,42,51,.14)}
+/* marching ants selection border */
+.face::before{content:"";position:absolute;inset:-6px;border-radius:15px;pointer-events:none;
+  background:linear-gradient(90deg,var(--ink) 50%,#fff 50%) top/12px 2px repeat-x,linear-gradient(90deg,var(--ink) 50%,#fff 50%) bottom/12px 2px repeat-x,linear-gradient(0deg,var(--ink) 50%,#fff 50%) left/2px 12px repeat-y,linear-gradient(0deg,var(--ink) 50%,#fff 50%) right/2px 12px repeat-y;
+  animation:ants .8s linear infinite;opacity:.0;transition:opacity .2s}
+.card:hover .face::before,.card:focus-visible .face::before{opacity:1}
+@keyframes ants{to{background-position:12px 0,-12px 100%,0 -12px,100% 12px}}
+.front .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
+.front h2{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:10px 0 0;font-weight:800}
+.front .hint{margin-top:auto;font-size:13px;color:var(--muted)}
+.back{transform:rotateY(180deg);background:linear-gradient(180deg,#fff 0,#fff 70%,#f2fbf9 100%);border-top:6px solid var(--teal)}
+.back .term{font-size:15px;font-weight:800;color:var(--teal)}
+.back p{font-size:clamp(16px,2.4vw,20px);line-height:1.45;margin:10px 0 0}
+.handles i{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--ink)}
+.handles i:nth-child(1){top:-5px;left:-5px}.handles i:nth-child(2){top:-5px;right:-5px}.handles i:nth-child(3){bottom:-5px;left:-5px}.handles i:nth-child(4){bottom:-5px;right:-5px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font:600 14px 'Bricolage Grotesque',sans-serif;border:1px solid #9fb0ba;background:#fff;color:var(--ink);padding:9px 16px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn:focus-visible,.px:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.status{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--chrome);border-top:1px solid #c4cbd0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:8px;background:#fff;border:1px solid #b8c0c6;border-radius:5px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--teal2);width:0;transition:width .3s}
+.pixels{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;width:min(560px,100%)}
+.px{aspect-ratio:1;border:1px solid #9fb0ba;background:#fff;border-radius:3px;cursor:pointer;padding:0}
+.px.seen{background:var(--mustard);border-color:#b98600}
+.px.cur{outline:2px solid var(--ink);outline-offset:1px}
+h1{font-size:clamp(20px,3.4vw,28px);margin:0 0 4px;font-weight:800;text-align:center}
+.sub{color:var(--muted);margin:0 0 14px;text-align:center;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){.body{grid-template-columns:1fr}.toolbox{display:none}.pixels{grid-template-columns:repeat(8,1fr)}}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}.face::before{animation:none}.bar b{transition:none}}
+</style>
+</head>
+<body>
+<h1>OpenShot Video Editor — Keyword Flashcards</h1>
+<p class="sub">Grade 8 · Computer Science · Chapter 1 · Click, tap or press Enter / Space to flip · ← → to move</p>
+<div class="window" role="application" aria-label="Flashcard deck">
+  <div class="titlebar"><b>keywords.osp</b> – 15 clips – OpenShot Video Editor <span class="dot" aria-hidden="true"></span></div>
+  <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Title</span><span>View</span><span>Help</span></div>
+  <div class="body">
+    <div class="toolbox" aria-hidden="true"><i class="tool"></i><i class="tool"></i><i class="tool"></i><i class="tool"></i><i class="tool"></i><i class="tool"></i><i class="tool"></i><i class="tool"></i><i class="tool"></i><i class="tool"></i></div>
+    <div class="stagewrap">
+      <div class="corner" aria-hidden="true"></div>
+      <div class="ruler" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span><span>350</span><span>400</span><span>450</span><span>500</span><span>550</span></div>
+      <div class="ruler v" aria-hidden="true"></div>
+      <div class="stage">
+        <button class="card" id="card" aria-describedby="hint">
+          <div class="inner">
+            <div class="face front"><span class="handles" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tag" id="tag">Keyword 1</span><h2 id="term"></h2><span class="hint" id="hint">Flip to see the meaning</span></div>
+            <div class="face back"><span class="handles" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="term" id="term2"></span><p id="def"></p></div>
+          </div>
+        </button>
+        <div class="controls">
+          <button class="btn" id="prev">◀ Previous</button>
+          <button class="btn primary" id="flip">Flip card</button>
+          <button class="btn" id="next">Next ▶</button>
+          <button class="btn" id="shuf">Shuffle</button>
+          <button class="btn" id="reset">Reset</button>
+        </div>
+        <div class="pixels" id="pixels" aria-label="Jump to a card"></div>
+      </div>
+    </div>
+  </div>
+  <div class="status"><span id="prog">Card 1 of 15</span><span class="bar" aria-hidden="true"><b id="barfill"></b></span><span id="seen">Flipped 0/15</span></div>
+</div>
+<div class="sr" aria-live="polite" id="live"></div>
+<script>
+const DATA = [{"t": "Clip", "d": "Each media file (image, audio or video) that you add to the timeline."}, {"t": "Effects", "d": "Audio, video and other animation effects in the Effects tab that can be dragged onto a clip to change how it looks or sounds."}, {"t": "Export", "d": "Saving the finished project as a playable video file (for example MP4) using File > Export Project > Export Video, ready to share."}, {"t": "Filter", "d": "A search box where you type a few letters to find items; matching results appear in the Project Files pane."}, {"t": "Function Tabs", "d": "Tabs that let you switch between the Project Files, Transitions and Effects sections."}, {"t": "OpenShot", "d": "A simple but powerful open source video editing software used to create and edit videos, slide shows and short films."}, {"t": "OSP File", "d": "The file type (.osp) in which OpenShot saves its projects."}, {"t": "Play Head", "d": "The vertical red line on the timeline that shows the current playback position of the Video Preview."}, {"t": "Project Files Pane", "d": "The section that contains all the files imported into a project; files must be imported here before use."}, {"t": "Razor Tool", "d": "An Edit-toolbar tool used to cut or slice a clip into two pieces."}, {"t": "Ruler", "d": "The time scale above the timeline used to scroll, find specific frames, mark key points and position clips precisely."}, {"t": "Timeline", "d": "The workspace at the bottom of the window used for arranging and editing video and audio clips on tracks."}, {"t": "Title Editor", "d": "OpenShot’s built-in tool (Title > Title) for creating text titles from templates for a video project."}, {"t": "Transition", "d": "A special effect that joins two consecutive clips, images or titles so one scene flows smoothly into the next."}, {"t": "Video Preview", "d": "The area on the right side of the window where you can watch your video as you work on it."}];
+let order = DATA.map((_, i) => i), pos = 0, flipped = false; const seen = new Set();
+const $ = id => document.getElementById(id);
+const card = $('card');
+function pixels(){ const box=$('pixels'); box.innerHTML=''; order.forEach((di,k)=>{ const b=document.createElement('button'); b.className='px'+(seen.has(di)?' seen':'')+(k===pos?' cur':''); b.setAttribute('aria-label',`Go to card ${k+1}: ${DATA[di].t}`); b.onclick=()=>{pos=k;flipped=false;render();card.focus();}; box.appendChild(b); }); }
+function render(){
+  const k = DATA[order[pos]];
+  $('term').textContent = k.t; $('term2').textContent = k.t; $('def').textContent = k.d;
+  $('tag').textContent = `Keyword ${pos+1}`;
+  card.classList.toggle('flipped', flipped);
+  card.setAttribute('aria-label', flipped ? `${k.t}: ${k.d}. Press Enter to flip back.` : `${k.t}. Press Enter or Space to see the meaning.`);
+  $('prog').textContent = `Card ${pos+1} of ${DATA.length}`;
+  $('seen').textContent = `Flipped ${seen.size}/${DATA.length}`;
+  $('barfill').style.width = (seen.size/DATA.length*100)+'%';
+  pixels();
+}
+function flip(){ flipped=!flipped; if(flipped) seen.add(order[pos]); render(); $('live').textContent = flipped ? DATA[order[pos]].d : DATA[order[pos]].t; }
+function go(d){ pos=(pos+d+DATA.length)%DATA.length; flipped=false; render(); $('live').textContent=`Card ${pos+1}: ${DATA[order[pos]].t}`; }
+card.addEventListener('click', flip);
+$('flip').onclick = flip; $('next').onclick=()=>go(1); $('prev').onclick=()=>go(-1);
+$('shuf').onclick=()=>{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} pos=0; flipped=false; render(); $('live').textContent='Deck shuffled'; };
+$('reset').onclick=()=>{ order=DATA.map((_,i)=>i); pos=0; flipped=false; seen.clear(); render(); $('live').textContent='Deck reset'; };
+document.addEventListener('keydown', e=>{ if(e.key==='ArrowRight'){go(1);e.preventDefault();} else if(e.key==='ArrowLeft'){go(-1);e.preventDefault();} });
+render();
+</script>
+</body>
+</html>
